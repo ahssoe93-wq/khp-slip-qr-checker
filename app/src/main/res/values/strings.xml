@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">KHP Slip QR Checker</string>
+    <string name="subtitle">KBZPay slip QR ကို စစ်မယ်</string>
+    <string name="btn_scan">ကင်မရာနဲ့ ဖတ်မယ်</string>
+    <string name="btn_pick">Slip ပုံရွေးမယ်</string>
+    <string name="label_tid">ငွေလွှဲနံပါတ်</string>
+    <string name="label_time">ငွေလွှဲအချိန်</string>
+    <string name="label_exp">QR သက်တမ်း ကုန်မည့်ရက်</string>
+    <string name="label_version">ဗားရှင်း</string>
+    <string name="label_raw">QR စာတန်း အပြည့်အစုံ</string>
+    <string name="btn_copy">ကူးယူမယ်</string>
+    <string name="compare_hint">ပုံပေါ်က ငွေလွှဲနံပါတ် ရိုက်ထည့်ပါ</string>
+    <string name="compare_match">ကိုက်ညီပါတယ် — အစစ်ဖြစ်နိုင်ပါတယ်</string>
+    <string name="compare_mismatch">မကိုက်ပါ — သတိထားပါ၊ ကိုယ်တိုင် ပြန်စစ်ပါ</string>
+    <string name="not_kbzpay">KBZPay QR မဟုတ်ပါ — စာတန်းအတိုင်း ပြထားပါတယ်</string>
+    <string name="no_qr">QR မတွေ့ပါ — ပုံကို ပြန်ရိုက်ကြည့်ပါ</string>
+    <string name="need_camera">ကင်မရာ ခွင့်ပြုပေးပါဗျ</string>
+    <string name="copied">ကူးယူပြီးပါပြီ</string>
+    <string name="scan_hint">QR ကို အကွက်ထဲမှာ ထားပါ</string>
+    <string name="btn_cancel">မလုပ်တော့ပါ</string>
+    <string name="decoding">ဖတ်နေပါတယ်…</string>
+</resources>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Three QR finder squares: ring (even-odd) + centre dot -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M22,22h26v26H22zM28,28h14v14H28z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M31,31h8v8h-8z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M60,22h26v26H60zM66,28h14v14H66z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M69,31h8v8h-8z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M22,60h26v26H22zM28,66h14v14H28z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M31,69h8v8h-8z" />
+    <!-- Data dots -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M60,60h8v8h-8zM72,60h8v8h-8zM60,72h8v8h-8zM78,72h8v8h-8zM72,78h8v8h-8zM84,60h2v2h-2z" />
+</vector>
