@@ -4,7 +4,6 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import javax.imageio.ImageIO
 
 /**
  * Tests the KPRSC parser and the QR image decoder against the REAL
@@ -54,14 +53,39 @@ class QrParserTest {
 
     @Test
     fun realQrPhoto_decodesToExactPayload() {
-        val stream = javaClass.getResourceAsStream("/qr_heintet.jpg")
-            ?: throw AssertionError("test resource qr_heintet.jpg missing")
-        val image = ImageIO.read(stream)
-        val w = image.width
-        val h = image.height
-        val pixels = IntArray(w * h)
-        image.getRGB(0, 0, w, h, pixels, 0, w)
-        val decoded = QrImageDecoder.decode(pixels, w, h)
-        assertEquals(heinHtetQr, decoded)
+        // The real Hein Htet QR as a PGM (plain grayscale bytes): Android
+        // unit tests run against android.jar stubs, which have no
+        // javax.imageio, so the photo is stored pre-decoded as PGM and
+        // parsed by hand here.
+        val (gray, w, h) = readPgm("/qr_heintet.pgm")
+        assertEquals(heinHtetQr, QrImageDecoder.decodeGray(gray, w, h))
+        // Same pixels through the ARGB path MainActivity uses for photos.
+        val pixels = IntArray(w * h) { i ->
+            val g = gray[i].toInt() and 0xFF
+            (0xFF shl 24) or (g shl 16) or (g shl 8) or g
+        }
+        assertEquals(heinHtetQr, QrImageDecoder.decode(pixels, w, h))
+    }
+
+    /** Minimal P5 grayscale PGM reader: "P5\n<w> <h>\n255\n" + bytes. */
+    private fun readPgm(resource: String): Triple<ByteArray, Int, Int> {
+        val stream = javaClass.getResourceAsStream(resource)
+            ?: throw AssertionError("test resource $resource missing")
+        val bytes = stream.readAllBytes()
+        var pos = 0
+        fun token(): String {
+            while (pos < bytes.size && bytes[pos].toInt().toChar().isWhitespace()) pos++
+            val start = pos
+            while (pos < bytes.size && !bytes[pos].toInt().toChar().isWhitespace()) pos++
+            return String(bytes, start, pos - start, Charsets.US_ASCII)
+        }
+        require(token() == "P5") { "not a P5 PGM" }
+        val w = token().toInt()
+        val h = token().toInt()
+        require(token() == "255") { "only maxval 255 supported" }
+        pos++ // single whitespace byte after maxval
+        val gray = bytes.copyOfRange(pos, pos + w * h)
+        require(gray.size == w * h) { "truncated PGM" }
+        return Triple(gray, w, h)
     }
 }
